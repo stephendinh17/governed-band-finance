@@ -1,0 +1,108 @@
+{
+  "excludedPathPrefixes": [
+    "_private/",
+    "srs/",
+    "sad/",
+    "ddd/",
+    "ui-design/",
+    "test/",
+    "feature-build/",
+    "codex-runs/",
+    ".env"
+  ],
+  "excludedPathGlobs": [
+    "**/.env*",
+    "**/secrets/**",
+    "**/logs/**",
+    "**/run-state/**",
+    "**/*.log"
+  ],
+  "internalReferenceSubstrings": [
+    "srs/",
+    "sad/",
+    "ddd/",
+    "feature-build/",
+    "codex-runs/",
+    "_private/",
+    "governance/prompt-engineering",
+    "ui-design/",
+    "planning/",
+    "forge_agent_name"
+  ],
+  "privateRegexPatterns": [
+    "(?i)(?:/issues/[0-9]+|\\bissue\\s*#?\\s*[0-9]+\\b)",
+    "(?i)\\b(?:pipelineVersion|hubRunId)\\b",
+    "(?i)\\b[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\b",
+    "(?i)\\b[A-Z]:\\\\",
+    "(?i)\\b(?:moneti[sz](?:e|ed|ation)?|offer[- ]pack|PKG-[A-Z0-9-]+)\\b"
+  ],
+  "forbiddenClaimStems": [
+    "certified",
+    "certification",
+    "compliant",
+    "guaranteed",
+    "guaranteed fair",
+    "passes audit",
+    "audit pass",
+    "fully compliant",
+    "legal compliance",
+    "production financial-service readiness",
+    "production financial",
+    "money movement",
+    "banking",
+    "custody",
+    "investment advice",
+    "tax advice",
+    "accounting advice",
+    "full private product release",
+    "ISO/IEC 42001 certification",
+    "full compliance",
+    "regulator-approved",
+    "tamper-proof",
+    "risk-free",
+    "bias-free"
+  ],
+  "publicScanRoots": [
+    "docs/public",
+    "evidence/public"
+  ],
+  "publicScanExtraFiles": [
+    "README.md",
+    "app/README.md",
+    "app/src/showcase/publicEvidenceSnapshot.ts",
+    "app/public/evidence-panel.html"
+  ],
+  "screenshotPaths": [
+    "evidence/public/screenshots/calculator-desktop.png",
+    "evidence/public/screenshots/calculator-mobile.png",
+    "evidence/public/screenshots/evidence-panel-desktop.png",
+    "evidence/public/screenshots/evidence-panel-mobile.png"
+  ],
+  "internalRefAllowlistFiles": [],
+  "claimScanSectionAllowlists": [
+    {
+      "file": "docs/public/claim-safety-copy-bank.md",
+      "sectionHeading": "## Public language boundaries"
+    },
+    {
+      "file": "docs/public/claim-safety-copy-bank.md",
+      "sectionHeading": "## Safer replacement wording"
+    },
+    {
+      "file": "docs/public/claim-safety-copy-bank.md",
+      "sectionHeading": "## Standards and evidence boundary"
+    },
+    {
+      "file": "docs/public/claim-safety-copy-bank.md",
+      "sectionHeading": "## Approved snippets by surface"
+    },
+    {
+      "file": "docs/public/design-summary.md",
+      "sectionHeading": "## Public claim boundaries"
+    },
+    {
+      "file": "docs/public/demo-script.md",
+      "sectionHeading": "## Publication boundary"
+    }
+  ]
+}

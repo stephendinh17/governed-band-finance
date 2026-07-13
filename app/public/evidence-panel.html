@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Governed Band Finance - SDLC Evidence Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --ev-bg: #f4f6f8;
+      --ev-card: #ffffff;
+      --ev-ink: #121722;
+      --ev-text: #283341;
+      --ev-muted: #667381;
+      --ev-line: #d9e0e7;
+      --ev-teal: #11756f;
+      --ev-blue: #2f5f98;
+      --ev-gold: #b7791f;
+      --ev-red: #ad3f32;
+      --ev-green: #116149;
+      --ev-shadow: 0 18px 42px rgba(18, 23, 34, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e8edf2 0, var(--ev-bg) 340px);
+      color: var(--ev-text);
+      line-height: 1.5;
+    }
+    a { color: var(--ev-blue); font-weight: 700; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+    code {
+      display: inline-block;
+      max-width: 100%;
+      padding: 0.12rem 0.32rem;
+      border: 1px solid #d2dbe4;
+      border-radius: 6px;
+      background: #f7f9fb;
+      color: #1c2733;
+      font-size: 0.84em;
+      overflow-wrap: anywhere;
+    }
+    .evidence-panel {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 44px;
+    }
+    .ev-hero {
+      padding: 26px;
+      border: 1px solid rgba(18, 23, 34, 0.08);
+      border-radius: 8px;
+      background: var(--ev-card);
+      box-shadow: var(--ev-shadow);
+    }
+    .ev-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .ev-mark {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      background: var(--ev-ink);
+      color: #ffffff;
+      font-weight: 850;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+    .ev-eyebrow {
+      margin: 0 0 2px;
+      color: var(--ev-teal);
+      font-size: 0.76rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--ev-ink);
+      font-size: clamp(2.1rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0;
+      color: var(--ev-ink);
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+    .ev-meta {
+      margin: 16px 0 0;
+      color: var(--ev-muted);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .ev-boundary {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--ev-gold);
+      background: #fff8ea;
+      color: #6f430f;
+      font-weight: 700;
+    }
+    .ev-retrospective {
+      margin: 12px 0 0;
+      color: var(--ev-muted);
+      font-size: 0.9rem;
+    }
+    .ev-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 16px;
+    }
+    .ev-card,
+    .ev-banner,
+    .ev-footer {
+      border: 1px solid var(--ev-line);
+      border-radius: 8px;
+      background: var(--ev-card);
+      box-shadow: 0 10px 26px rgba(18, 23, 34, 0.06);
+    }
+    .ev-card { padding: 18px; margin-top: 16px; }
+    .ev-grid .ev-card { margin-top: 0; }
+    .ev-banner {
+      min-height: 128px;
+      padding: 16px;
+      border-top: 4px solid var(--ev-teal);
+    }
+    .ev-banner p { margin: 0; color: var(--ev-text); font-weight: 700; }
+    .ev-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ev-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #c4d9ee;
+      background: #eff6fc;
+      color: var(--ev-blue);
+      font-size: 0.78rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .ev-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--ev-line);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 760px;
+      background: #ffffff;
+      font-size: 0.92rem;
+    }
+    th,
+    td {
+      padding: 0.72rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #e4e9ee;
+    }
+    th {
+      background: #eef2f6;
+      color: var(--ev-muted);
+      font-size: 0.74rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+    ul { margin: 0; padding-left: 1.1rem; }
+    li { margin: 0.45rem 0; }
+    .gate-list { list-style: none; padding-left: 0; counter-reset: gate; }
+    .gate-list li {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e5eaef;
+    }
+    .gate-list li:last-child { border-bottom: 0; }
+    .gate-list li strong {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #e8f5ef;
+      color: var(--ev-green);
+    }
+    .ev-muted { color: var(--ev-muted); }
+    .artifact-pointer {
+      display: grid;
+      gap: 3px;
+      margin-bottom: 9px;
+    }
+    .artifact-pointer:last-child { margin-bottom: 0; }
+    .level {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--ev-line);
+      background: #f6f8fa;
+      color: var(--ev-text);
+      font-size: 0.78rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .level-test-evidence { border-color: #b8dcc8; background: #e8f5ef; color: var(--ev-green); }
+    .level-selected-control-partial,
+    .level-process-evidence { border-color: #efd09c; background: #fff8ea; color: var(--ev-gold); }
+    .level-gap { border-color: #efc0bb; background: #fff0ee; color: var(--ev-red); }
+    .level-planned,
+    .level-summary-only,
+    .level-not-applicable { border-color: #d6dde5; background: #f7f9fb; color: var(--ev-muted); }
+    .ev-footer {
+      margin-top: 16px;
+      padding: 18px;
+      border-left: 4px solid var(--ev-teal);
+    }
+    .ev-footer p { margin: 0.45rem 0; }
+    @media (min-width: 760px) {
+      .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ev-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .evidence-panel { padding-top: 32px; }
+      .ev-hero { padding: 30px; }
+    }
+    @media (max-width: 520px) {
+      .evidence-panel { width: min(100% - 20px, 1180px); padding-top: 16px; }
+      .ev-hero { padding: 18px; }
+      .ev-brand-row { align-items: flex-start; }
+      .ev-mark { width: 44px; height: 44px; font-size: 0.82rem; }
+      .ev-section-head { align-items: flex-start; flex-direction: column; }
+      .ev-banner { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="evidence-panel" data-testid="evidence-panel-root">
+  <header class="ev-hero">
+    <div class="ev-brand-row">
+      <span class="ev-mark" aria-hidden="true">SDLC</span>
+      <div>
+        <p class="ev-eyebrow">Governed delivery evidence</p>
+        <h1>SDLC evidence panel</h1>
+      </div>
+    </div>
+    <p class="ev-meta">Snapshot 2026-07-13 | stephendinh17/governed-band-finance | curated public evidence</p>
+    <p class="ev-boundary">This panel contains selected public summaries. The public issue tracker contains an explicitly labeled live workflow demonstration; earlier operational issues, raw execution records, internal operating material, business collateral, and unpublished source material remain outside the publication boundary.</p>
+    <p class="ev-retrospective">This panel is a sanitized retrospective of the product delivery. The issue tracker separately records genuine workflow-demonstration work performed during public-release preparation; role labels identify software agents, while all GitHub activity is posted through the repository owner's account.</p>
+  </header>
+
+  <section class="ev-grid ev-grid-three" data-testid="claim-banners"><aside class="ev-banner" data-snippet-id="EVIDENCE-PANEL-CONTROLS"><p>This panel lists selected controls and supporting evidence from the governed SDLC. It is documentation of process choices - not a statement of certification, registration, or audit outcome.</p></aside>
+<aside class="ev-banner" data-snippet-id="EVIDENCE-PANEL-SDLC"><p>Engineering work in this repo is AI-assisted under documented runbooks and human review gates. Agent outputs are evidence inputs; humans remain accountable for merge and release decisions.</p></aside></section>
+
+  <section class="ev-card" data-testid="delivery-lanes">
+    <div class="ev-section-head">
+      <h2>Curated delivery lanes</h2>
+      <span class="ev-chip">Process overview</span>
+    </div>
+    <div class="ev-table-wrap">
+      <table><thead><tr><th>Lane</th><th>Delivery slice</th><th>Tests</th><th>Controls</th><th>Public risks</th><th>Repository pointers</th></tr></thead><tbody><tr data-lane="1">
+        <td><strong>L1</strong></td>
+        <td>Scope and boundaries</td>
+        <td><span class="level level-not-applicable">Not applicable</span></td>
+        <td><span class="level level-summary-only">Summary only</span><br><span class="ev-muted">G-2, G-3, G-4</span></td>
+        <td>PUB-R01, PUB-R04, PUB-R06, PUB-R07</td>
+        <td><span class="artifact-pointer"><strong>Public design summary</strong><code>docs/public/design-summary.md</code></span><span class="artifact-pointer"><strong>Showcase overview</strong><code>README.md</code></span></td>
+      </tr>
+<tr data-lane="2">
+        <td><strong>L2</strong></td>
+        <td>Deterministic calculation engine</td>
+        <td><span class="level level-test-evidence">Test evidence</span><br><code>npm test</code></td>
+        <td><span class="level level-selected-control-partial">Selected control - partial evidence</span><br><span class="ev-muted">G-1, G-3</span></td>
+        <td>PUB-R07</td>
+        <td><span class="artifact-pointer"><strong>Engine design summary</strong><code>docs/public/design-summary.md</code></span></td>
+      </tr>
+<tr data-lane="3">
+        <td><strong>L3</strong></td>
+        <td>Synthetic fixture validation</td>
+        <td><span class="level level-test-evidence">Test evidence</span><br><code>npm test</code></td>
+        <td><span class="level level-selected-control-partial">Selected control - partial evidence</span><br><span class="ev-muted">G-1, G-3</span></td>
+        <td>none</td>
+        <td><span class="artifact-pointer"><strong>Synthetic fixture guide</strong><code>docs/public/synthetic-fixtures.md</code></span></td>
+      </tr>
+<tr data-lane="4">
+        <td><strong>L4</strong></td>
+        <td>Claim discipline</td>
+        <td><span class="level level-not-applicable">Not applicable</span></td>
+        <td><span class="level level-selected-control-partial">Selected control - partial evidence</span><br><span class="ev-muted">G-11</span></td>
+        <td>PUB-R03, PUB-R08</td>
+        <td><span class="artifact-pointer"><strong>Claim-safety copy bank</strong><code>docs/public/claim-safety-copy-bank.md</code></span><span class="artifact-pointer"><strong>Verification guide</strong><code>docs/public/verify-showcase.md</code></span></td>
+      </tr>
+<tr data-lane="5">
+        <td><strong>L5</strong></td>
+        <td>Lifecycle discipline</td>
+        <td><span class="level level-not-applicable">Not applicable</span></td>
+        <td><span class="level level-process-evidence">Process evidence</span><br><span class="ev-muted">G-2, NFR-STD-4</span></td>
+        <td>PUB-R02, PUB-R03, PUB-R08</td>
+        <td><span class="artifact-pointer"><strong>Public lifecycle playbook</strong><code>docs/public/github-lifecycle-playbook.md</code></span><span class="artifact-pointer"><strong>Evidence map</strong><code>evidence/public/evidence-map.md</code></span><span class="artifact-pointer"><strong>Selected controls summary</strong><code>evidence/public/controls/selected-controls-summary.md</code></span><span class="artifact-pointer"><strong>Public residual-risks register</strong><code>evidence/public/risks/residual-risks.md</code></span></td>
+      </tr>
+<tr data-lane="6">
+        <td><strong>L6</strong></td>
+        <td>Public proof surfaces</td>
+        <td><span class="level level-test-evidence">Test evidence</span><br><code>npm run test:integration</code></td>
+        <td><span class="level level-selected-control-partial">Selected control - partial evidence</span><br><span class="ev-muted">G-3, G-11</span></td>
+        <td>PUB-R05, PUB-R07</td>
+        <td><span class="artifact-pointer"><strong>Static evidence panel</strong><code>app/public/evidence-panel.html</code></span><span class="artifact-pointer"><strong>Public case study</strong><code>docs/public/case-study.md</code></span><span class="artifact-pointer"><strong>Demo script</strong><code>docs/public/demo-script.md</code></span></td>
+      </tr>
+<tr data-lane="7">
+        <td><strong>L7</strong></td>
+        <td>Verification and release review</td>
+        <td><span class="level level-test-evidence">Test evidence</span><br><code>npm run test:integration</code></td>
+        <td><span class="level level-process-evidence">Process evidence</span><br><span class="ev-muted">G-1, G-3, G-11, NFR-STD-4</span></td>
+        <td>PUB-R03, PUB-R08</td>
+        <td><span class="artifact-pointer"><strong>Verification guide</strong><code>docs/public/verify-showcase.md</code></span><span class="artifact-pointer"><strong>Integration test summary</strong><code>evidence/public/tests/integration-run-summary.md</code></span><span class="artifact-pointer"><strong>Public verification summary</strong><code>evidence/public/tests/verify-run-summary.md</code></span></td>
+      </tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="ev-grid">
+    <div class="ev-card" data-testid="review-gates">
+      <div class="ev-section-head"><h2>Review gates</h2><span class="ev-chip">Human accountable</span></div>
+      <ol class="gate-list"><li><strong>1</strong><span>Human-owned work item and acceptance criteria</span></li>
+<li><strong>2</strong><span>Implementation agent produces a bounded change</span></li>
+<li><strong>3</strong><span>Independent review and rework loop</span></li>
+<li><strong>4</strong><span>QA and automated verification</span></li>
+<li><strong>5</strong><span>Governance and public-claim review</span></li>
+<li><strong>6</strong><span>Human merge and release decision</span></li></ol>
+    </div>
+    <div class="ev-card" data-testid="tests">
+      <div class="ev-section-head"><h2>Test evidence</h2><span class="ev-chip">Hard gates</span></div>
+      <p>Unit command: <code>npm test</code></p>
+      <p>Browser command: <code>npm run test:integration</code></p>
+      <p class="ev-muted">Working directory: <code>app/</code>. Anchor lane L2. Test evidence.</p>
+    </div>
+  </section>
+
+  <section class="ev-card" data-testid="selected-controls">
+    <div class="ev-section-head"><h2>Selected controls</h2><span class="ev-chip">Partial evidence</span></div>
+    <div class="ev-table-wrap">
+      <table><thead><tr><th>Control ref</th><th>Level</th><th>Pointer</th><th>Lanes</th></tr></thead><tbody><tr><td>G-1</td><td><span class="level level-selected-control-partial">Selected control - partial evidence</span></td><td>Deterministic tests and curated verification summaries</td><td>L2, L7</td></tr>
+<tr><td>G-2</td><td><span class="level level-gap">Residual gap</span></td><td>Human gates are described; ledger persistence is outside the public slice</td><td>L1, L5</td></tr>
+<tr><td>G-3</td><td><span class="level level-selected-control-partial">Selected control - partial evidence</span></td><td>Compute-only scope, synthetic data, and public caveats</td><td>L1, L2, L6</td></tr>
+<tr><td>G-4</td><td><span class="level level-planned">Planned / not demonstrated</span></td><td>Export and sharing behavior are outside this showcase slice</td><td>L1</td></tr>
+<tr><td>G-11</td><td><span class="level level-selected-control-partial">Selected control - partial evidence</span></td><td>Claim-safe copy and human publication review</td><td>L4, L7</td></tr>
+<tr><td>NFR-STD-4</td><td><span class="level level-process-evidence">Process evidence</span></td><td>Lifecycle, evidence taxonomy, and verification records</td><td>L5, L7</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="ev-grid">
+    <div class="ev-card" data-testid="artifact-links">
+      <div class="ev-section-head"><h2>Public artifact pointers</h2><span class="ev-chip">Public only</span></div>
+      <ul><li><strong>Public design summary</strong><br><code>docs/public/design-summary.md</code></li>
+<li><strong>Showcase overview</strong><br><code>README.md</code></li>
+<li><strong>Synthetic fixture guide</strong><br><code>docs/public/synthetic-fixtures.md</code></li>
+<li><strong>Claim-safety copy bank</strong><br><code>docs/public/claim-safety-copy-bank.md</code></li>
+<li><strong>Verification guide</strong><br><code>docs/public/verify-showcase.md</code></li>
+<li><strong>Public lifecycle playbook</strong><br><code>docs/public/github-lifecycle-playbook.md</code></li>
+<li><strong>Evidence map</strong><br><code>evidence/public/evidence-map.md</code></li>
+<li><strong>Selected controls summary</strong><br><code>evidence/public/controls/selected-controls-summary.md</code></li>
+<li><strong>Public residual-risks register</strong><br><code>evidence/public/risks/residual-risks.md</code></li>
+<li><strong>Static evidence panel</strong><br><code>app/public/evidence-panel.html</code></li>
+<li><strong>Public case study</strong><br><code>docs/public/case-study.md</code></li>
+<li><strong>Demo script</strong><br><code>docs/public/demo-script.md</code></li>
+<li><strong>Integration test summary</strong><br><code>evidence/public/tests/integration-run-summary.md</code></li>
+<li><strong>Public verification summary</strong><br><code>evidence/public/tests/verify-run-summary.md</code></li></ul>
+    </div>
+    <div class="ev-card" data-testid="residual-risks">
+      <div class="ev-section-head"><h2>Public residual risks</h2><span class="ev-chip">Human review</span></div>
+      <div class="ev-table-wrap">
+        <table><thead><tr><th>ID</th><th>Summary</th><th>Lanes</th></tr></thead><tbody><tr><td><strong>PUB-R01</strong></td><td>Product decisions beyond the delivered showcase slice remain conditional.</td><td>L1</td></tr>
+<tr><td><strong>PUB-R02</strong></td><td>The boundary between automated work and human decisions must remain explicit.</td><td>L5</td></tr>
+<tr><td><strong>PUB-R03</strong></td><td>Selected-control evidence is partial and does not represent full standard coverage.</td><td>L4, L5, L7</td></tr>
+<tr><td><strong>PUB-R04</strong></td><td>Export and share safety are not demonstrated in this release slice.</td><td>L1</td></tr>
+<tr><td><strong>PUB-R05</strong></td><td>The hosting and platform choice for a public demo is not finalized.</td><td>L6</td></tr>
+<tr><td><strong>PUB-R06</strong></td><td>The human-controlled paid and unpaid ledger is not implemented in the showcase.</td><td>L1</td></tr>
+<tr><td><strong>PUB-R07</strong></td><td>Calculator wording must not imply in-app transfer or safekeeping of funds.</td><td>L1, L2, L6</td></tr>
+<tr><td><strong>PUB-R08</strong></td><td>Every external claim requires accountable human review before release.</td><td>L4, L5, L7</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ev-footer" data-testid="publication-status">
+    <p><strong>Human-reviewed public snapshot.</strong> Verification is grounded in acceptance criteria and curated public pointers. Publication was authorized by the repository owner for this bounded showcase.</p>
+    <p>Public lifecycle playbook: <code>docs/public/github-lifecycle-playbook.md</code></p>
+  </footer>
+</div>
+</body>
+</html>

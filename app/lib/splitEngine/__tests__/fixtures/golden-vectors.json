@@ -1,0 +1,73 @@
+[
+  {
+    "id": "gv-fixed-percent-mix",
+    "seed": 7,
+    "currency": { "code": "USD", "exponent": 2 },
+    "formulaVersion": "formula-v1",
+    "input": {
+      "grossMinor": 10000,
+      "tipsMinor": 500,
+      "expenses": [200, 300],
+      "members": [
+        { "memberId": "alice", "weight": 2 },
+        { "memberId": "bob", "weight": 1 }
+      ],
+      "cut": { "kind": "percent", "basisPoints": 1000 },
+      "tipsRule": "equal"
+    },
+    "expected": {
+      "expensesMinor": 500,
+      "cutMinor": 900,
+      "lines": [
+        { "memberId": "alice", "baseShareMinor": 5400, "tipsShareMinor": 250, "totalMinor": 5650 },
+        { "memberId": "bob", "baseShareMinor": 2700, "tipsShareMinor": 250, "totalMinor": 2950 }
+      ]
+    }
+  },
+  {
+    "id": "gv-extra-share",
+    "seed": 3,
+    "currency": { "code": "USD", "exponent": 2 },
+    "formulaVersion": "formula-v1",
+    "input": {
+      "grossMinor": 5000,
+      "tipsMinor": 0,
+      "expenses": [500],
+      "members": [
+        { "memberId": "a", "weight": 1 },
+        { "memberId": "b", "weight": 1 }
+      ],
+      "cut": { "kind": "extra_share", "shares": 1 },
+      "tipsRule": "by_weight"
+    },
+    "expected": {
+      "expensesMinor": 500,
+      "cutMinor": 1500,
+      "lines": [
+        { "memberId": "a", "baseShareMinor": 1500, "tipsShareMinor": 0, "totalMinor": 1500 },
+        { "memberId": "b", "baseShareMinor": 1500, "tipsShareMinor": 0, "totalMinor": 1500 }
+      ]
+    }
+  },
+  {
+    "id": "gv-jpy-exponent-0",
+    "seed": 0,
+    "currency": { "code": "JPY", "exponent": 0 },
+    "formulaVersion": "formula-v1",
+    "input": {
+      "grossMinor": 1000,
+      "tipsMinor": 100,
+      "expenses": [50],
+      "members": [{ "memberId": "solo", "weight": 1 }],
+      "cut": { "kind": "fixed", "valueMinor": 100 },
+      "tipsRule": "equal"
+    },
+    "expected": {
+      "expensesMinor": 50,
+      "cutMinor": 100,
+      "lines": [
+        { "memberId": "solo", "baseShareMinor": 750, "tipsShareMinor": 100, "totalMinor": 850 }
+      ]
+    }
+  }
+]
