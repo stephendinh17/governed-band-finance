@@ -1,15 +1,15 @@
 ---
 doc_id: gbf-public-verify-run-summary-v2
 artifact_type: VERIFICATION_RUN_SUMMARY
-issued_at: 2026-07-13T15:07:19Z
+issued_at: 2026-07-13T15:41:00Z
 status: RECORDED
 scope: public showcase local verification
 ---
 
 # Public showcase verification run
 
-- run_at_utc: 2026-07-13T15:07:19Z
-- git_base_commit: b6858a7
+- run_at_utc: 2026-07-13T15:41:00Z
+- git_base_commit: 19aa80f
 - working_tree_state: clean
 - tracked_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
